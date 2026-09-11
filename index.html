@@ -54,8 +54,8 @@ header.nav.scrolled{border-bottom-color:var(--border);background:rgba(12,10,23,.
 .brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:1rem}
 .brand .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;font-weight:700;
   background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;box-shadow:0 4px 18px var(--glow)}
-.nav-links{display:flex;gap:6px;align-items:center}
-.nav-links a{font-size:.85rem;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.nav-links{display:flex;flex-wrap:nowrap;gap:3px;align-items:center;white-space:nowrap}
+.nav-links a{font-size:.82rem;color:var(--muted);padding:8px 10px;border-radius:8px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--text);background:var(--surface)}
 .nav-links a.cv{border:1px solid var(--border-strong);color:var(--text)}
 .nav-links a.active{color:var(--text)}
@@ -78,9 +78,9 @@ header.nav.scrolled{border-bottom-color:var(--border);background:rgba(12,10,23,.
 .hero h1{font-size:clamp(3rem,8vw,5.4rem);font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
 .hero .aka{font-family:var(--mono);color:var(--faint);font-size:.82rem;letter-spacing:.08em;margin:0 0 22px}
 .hero .aka b{color:var(--accent);font-weight:500}
-.hero .lede{font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--text);font-family:var(--display);font-weight:400;max-width:34ch;margin:0 0 18px}
+.hero .lede{font-size:clamp(1.05rem,2.1vw,1.3rem);color:var(--text);font-family:var(--display);font-weight:400;max-width:none;margin:0 0 18px}
 .hero .lede b{font-weight:600;color:var(--accent)}
-.hero .sub{color:var(--muted);max-width:46ch;font-size:1.02rem}
+.hero .sub{color:var(--muted);max-width:none;font-size:.82rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
 .chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;color:var(--muted);
   border:1px solid var(--border);background:var(--surface);padding:6px 12px;border-radius:100px}
@@ -240,7 +240,7 @@ footer a{color:var(--muted)}
     <p class="eyebrow">Northwestern University · Mechanical Engineering</p>
     <h1>Xiangyu Sun<span class="accent-dot">.</span></h1>
     <p class="aka">prefer to be called <b>Alex</b></p>
-    <p class="lede">I build <b>machine-learning</b> methods for material characterization and structural design in <b>extreme environments</b>.</p>
+    <p class="lede">I build <b>machine-learning</b> methods and <b>high-rate experimentation</b> for <b>material and mechanics</b> characterization, and further use that knowledge to achieve structural <b>design</b> in <b>extreme environments</b>.</p>
     <p class="sub">Integrating scientific machine learning, high-strain-rate experiments, and physics-based computational mechanics — from material behavior to large-scale, multi-physics design under uncertainty.</p>
     <div class="actions">
       <a class="btn primary" href="#research">Explore research</a>
@@ -263,8 +263,7 @@ footer a{color:var(--muted)}
     <div class="bio reveal">
       <p class="eyebrow">About</p>
       <h2>Research associate in computational mechanics &amp; scientific ML</h2>
-      <p>I am a Research Associate in Mechanical Engineering at <b>Northwestern University</b>, working with Prof. Wei Chen on autonomous material discovery with AI. My work sits at the intersection of scientific machine learning, high-strain-rate experimentation, and computational mechanics.</p>
-      <p>Previously, I was a postdoctoral researcher at <b>UC Irvine</b>, a research scientist at <b>Corning Science &amp; Technology</b>, and a research associate at <b>UW–Madison</b>. I earned my <b>Ph.D. in Mechanical Engineering</b> (Mechanics of Materials) from <b>Johns Hopkins University</b>.</p>
+      <p>I am a Research Associate in Mechanical Engineering at <b>Northwestern University</b>, working with Prof. Wei Chen on autonomous material discovery with AI. Previously, I was a postdoctoral researcher at <b>UC Irvine</b>, a research scientist at <b>Corning Science &amp; Technology</b>, and a research associate at <b>UW–Madison</b>. I earned my <b>Ph.D. in Mechanical Engineering</b> (Mechanics of Materials) from <b>Johns Hopkins University</b>.</p>
       <dl class="facts">
         <div><dt>Position</dt><dd>Research Associate, Northwestern University</dd></div>
         <div><dt>Ph.D.</dt><dd>Johns Hopkins University</dd></div>
