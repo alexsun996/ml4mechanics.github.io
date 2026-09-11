@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xiangyu Sun</title>
+<meta name="description" content="Xiangyu (Alex) Sun — Machine-learning-based material characterization and structural design for extreme environments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a17;
+  --bg-2:#120e22;
+  --surface:rgba(255,255,255,.035);
+  --surface-2:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#ece9f6;
+  --muted:#a6a1c4;
+  --faint:#6f6a8f;
+  --accent:#a78bfa;
+  --accent-2:#7c5cff;
+  --accent-3:#22d3ee;
+  --glow:rgba(124,92,255,.35);
+  --maxw:1080px;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0}
+p{margin:0 0 1rem}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.accent-dot{color:var(--accent)}
+
+/* ---------- NAV ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(14px);background:rgba(12,10,23,.62);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+header.nav.scrolled{border-bottom-color:var(--border);background:rgba(12,10,23,.85)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:1rem}
+.brand .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;font-weight:700;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;box-shadow:0 4px 18px var(--glow)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{font-size:.85rem;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.nav-links a.cv{border:1px solid var(--border-strong);color:var(--text)}
+.nav-links a.active{color:var(--text)}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px 10px;font-size:1rem;cursor:pointer}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:60px 0 auto 0;flex-direction:column;gap:2px;padding:14px 20px 22px;
+    background:rgba(12,10,23,.97);border-bottom:1px solid var(--border);transform:translateY(-140%);transition:transform .35s;align-items:stretch}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{padding:12px 10px;font-size:.95rem}
+  .nav-toggle{display:block}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-280px;right:-120px;width:820px;height:820px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 62%);filter:blur(20px);z-index:0}
+.hero::after{content:"";position:absolute;bottom:-260px;left:-180px;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.14),transparent 65%);filter:blur(20px);z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:720px}
+.hero h1{font-size:clamp(3rem,8vw,5.4rem);font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+.hero .aka{font-family:var(--mono);color:var(--faint);font-size:.82rem;letter-spacing:.08em;margin:0 0 22px}
+.hero .aka b{color:var(--accent);font-weight:500}
+.hero .lede{font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--text);font-family:var(--display);font-weight:400;max-width:34ch;margin:0 0 18px}
+.hero .lede b{font-weight:600;color:var(--accent)}
+.hero .sub{color:var(--muted);max-width:46ch;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;color:var(--muted);
+  border:1px solid var(--border);background:var(--surface);padding:6px 12px;border-radius:100px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;padding:11px 20px;border-radius:100px;
+  border:1px solid var(--border-strong);color:var(--text);transition:transform .18s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:var(--surface)}
+.btn.primary{background:linear-gradient(135deg,var(--accent-2),var(--accent));border-color:transparent;color:#fff;box-shadow:0 8px 26px var(--glow)}
+.btn.primary:hover{background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+/* portrait */
+.portrait{position:relative;justify-self:center}
+.portrait .frame{width:290px;height:355px;border-radius:22px;overflow:hidden;position:relative;
+  border:1.5px solid rgba(167,139,250,.55);
+  background:linear-gradient(160deg,#241c47,#140f29);
+  box-shadow:0 26px 70px rgba(0,0,0,.5), 0 0 46px rgba(124,92,255,.30)}
+.portrait .frame img{width:100%;height:100%;object-fit:cover}
+.portrait .ring{position:absolute;inset:-14px;border:1px solid rgba(124,92,255,.32);border-radius:30px;z-index:-1}
+/* about / bio */
+.about2{display:grid;grid-template-columns:320px 1fr;gap:60px;align-items:center}
+.about2 .portrait{justify-self:center}
+.bio p{color:var(--muted);font-size:1.05rem}
+.bio p b{color:var(--text);font-weight:600}
+.bio .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin:28px 0 0;padding-top:24px;border-top:1px solid var(--border)}
+.bio .facts div{display:flex;flex-direction:column;gap:3px}
+.bio .facts dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.bio .facts dd{margin:0;font-size:.94rem;color:var(--text)}
+.bio .facts a{color:var(--text);border-bottom:1px solid var(--border-strong)}
+.vision-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:44px}
+@media(max-width:760px){
+  .about2{grid-template-columns:1fr;gap:34px}
+  .bio .facts{grid-template-columns:1fr}
+  .vision-row{grid-template-columns:1fr 1fr}
+}
+.scroll-cue{margin-top:52px;display:flex;align-items:center;gap:14px;color:var(--faint);font-family:var(--mono);font-size:.68rem;letter-spacing:.25em}
+.scroll-cue .line{width:46px;height:1px;background:linear-gradient(90deg,var(--accent),transparent);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@media(max-width:860px){
+  .hero{padding:110px 0 70px;min-height:auto}
+  .portrait .frame{width:100%;max-width:300px;height:auto;aspect-ratio:29/35}
+}
+
+/* ---------- SECTIONS ---------- */
+section{padding:96px 0;position:relative}
+section.alt{background:var(--bg-2)}
+.sec-head{margin-bottom:52px;max-width:64ch}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin-top:18px;font-size:1.06rem}
+
+/* research streams */
+.streams{display:flex;flex-direction:column;gap:26px}
+.stream{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center;
+  border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:24px;transition:border-color .3s,transform .3s,background .3s}
+.stream:hover{border-color:var(--border-strong);background:var(--surface-2);transform:translateY(-3px)}
+.stream:nth-child(even){grid-template-columns:1fr 300px}
+.stream:nth-child(even) .stream-fig{order:2}
+.stream-fig{height:190px;border-radius:14px;overflow:hidden;position:relative;
+  border:1px solid var(--border);background:linear-gradient(150deg,#211a42,#141029)}
+.stream-fig img{width:100%;height:100%;object-fit:cover}
+.stream-fig .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--faint);font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-align:center;padding:16px}
+.stream-num{font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.2em;margin-bottom:10px}
+.stream-body h3{font-size:1.28rem;margin-bottom:10px}
+.stream-body p{color:var(--muted);font-size:.98rem;margin-bottom:10px}
+.stream-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-family:var(--mono);font-size:.66rem;color:var(--faint);border:1px solid var(--border);padding:4px 9px;border-radius:6px}
+@media(max-width:760px){
+  .stream,.stream:nth-child(even){grid-template-columns:1fr}
+  .stream:nth-child(even) .stream-fig{order:0}
+}
+
+/* about / vision cards */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.about-grid p{color:var(--muted);font-size:1.05rem}
+.vision-list{display:flex;flex-direction:column;gap:14px}
+.vision-item{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:18px 20px}
+.vision-item h4{font-family:var(--display);font-size:1rem;font-weight:600;margin:0 0 4px}
+.vision-item span{font-family:var(--mono);color:var(--accent);font-size:.8rem;margin-right:8px}
+.vision-item p{margin:0;font-size:.92rem;color:var(--muted)}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:30px}}
+
+/* publications */
+.pub-list{display:flex;flex-direction:column;gap:2px}
+.pub{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:baseline;padding:20px 8px;border-bottom:1px solid var(--border);transition:background .2s}
+.pub:hover{background:var(--surface)}
+.pub .idx{font-family:var(--mono);color:var(--faint);font-size:.85rem}
+.pub .title{font-family:var(--display);font-weight:500;font-size:1.05rem;margin-bottom:5px}
+.pub .authors{color:var(--muted);font-size:.9rem}
+.pub .authors b{color:var(--text);font-weight:600}
+.pub .venue{color:var(--accent);font-size:.85rem;font-family:var(--mono);white-space:nowrap;text-align:right}
+.pub .venue small{display:block;color:var(--faint);font-size:.9em}
+@media(max-width:640px){
+  .pub{grid-template-columns:1fr}
+  .pub .idx{display:none}
+  .pub .venue{text-align:left;margin-top:6px}
+}
+.subhead{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:38px 0 8px}
+
+/* awards + talks two-col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:26px}
+.award{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.award:last-child{border-bottom:0}
+.award .yr{font-family:var(--mono);color:var(--accent);font-size:.82rem;min-width:52px}
+.award .txt{font-size:.95rem}
+.award .txt small{color:var(--muted);display:block;font-size:.85rem}
+
+.talk{padding:13px 0;border-bottom:1px solid var(--border)}
+.talk:last-child{border-bottom:0}
+.talk .t{font-size:.95rem;margin-bottom:3px}
+.talk .m{color:var(--muted);font-size:.83rem;font-family:var(--mono)}
+
+/* timeline */
+.timeline{position:relative;margin-left:8px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--border-strong)}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(124,92,255,.15)}
+.tl-item .yr{font-family:var(--mono);color:var(--accent);font-size:.78rem;letter-spacing:.05em}
+.tl-item h4{font-family:var(--display);font-size:1.08rem;font-weight:600;margin:4px 0 2px}
+.tl-item .role{color:var(--muted);font-size:.92rem}
+.tl-item .role b{color:var(--text);font-weight:500}
+
+/* contact / footer */
+.contact{text-align:center;padding:110px 0 90px}
+.contact h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:18px}
+.contact p{color:var(--muted);max-width:48ch;margin:0 auto 32px}
+footer{border-top:1px solid var(--border);padding:30px 0;color:var(--faint);font-size:.82rem;text-align:center}
+footer a{color:var(--muted)}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="mark">XS</span>Xiangyu Sun</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#awards">Awards</a>
+      <a href="#talks">Talks</a>
+      <a href="#experience">Experience</a>
+      <a class="cv" href="CV.pdf" target="_blank">CV</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Northwestern University · Mechanical Engineering</p>
+    <h1>Xiangyu Sun<span class="accent-dot">.</span></h1>
+    <p class="aka">prefer to be called <b>Alex</b></p>
+    <p class="lede">I build <b>machine-learning</b> methods for material characterization and structural design in <b>extreme environments</b>.</p>
+    <p class="sub">Integrating scientific machine learning, high-strain-rate experiments, and physics-based computational mechanics — from material behavior to large-scale, multi-physics design under uncertainty.</p>
+    <div class="actions">
+      <a class="btn primary" href="#research">Explore research</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=crHvJ64AAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a class="btn" href="https://www.linkedin.com/in/alex-sun-jhu" target="_blank">LinkedIn</a>
+      <a class="btn" href="mailto:alex.sun@northwestern.edu">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/alex-sun-jhu" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="CV.pdf" target="_blank">CV</a>
+    </div>
+    <div class="scroll-cue"><span class="line"></span>Scroll to explore</div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / VISION ============ -->
+<section id="about" class="alt">
+  <div class="wrap about2">
+    <div class="portrait reveal">
+      <div class="ring"></div>
+      <div class="frame"><img src="portrait.jpg" alt="Xiangyu (Alex) Sun"></div>
+    </div>
+    <div class="bio reveal">
+      <p class="eyebrow">About</p>
+      <h2>Research associate in computational mechanics &amp; scientific ML</h2>
+      <p>I am a Research Associate in Mechanical Engineering at <b>Northwestern University</b>, working with Prof. Wei Chen on autonomous material discovery with AI. My work sits at the intersection of scientific machine learning, high-strain-rate experimentation, and computational mechanics.</p>
+      <p>Previously, I was a postdoctoral researcher at <b>UC Irvine</b>, a research scientist at <b>Corning Science &amp; Technology</b>, and a research associate at <b>UW–Madison</b>. I earned my <b>Ph.D. in Mechanical Engineering</b> (Mechanics of Materials) from <b>Johns Hopkins University</b>.</p>
+      <dl class="facts">
+        <div><dt>Position</dt><dd>Research Associate, Northwestern University</dd></div>
+        <div><dt>Ph.D.</dt><dd>Johns Hopkins University</dd></div>
+        <div><dt>Focus</dt><dd>Computational Mechanics · Scientific ML</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:alex.sun@northwestern.edu">alex.sun@northwestern.edu</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH THRUSTS ============ -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Research</p>
+      <h2>Bridging experiments, physics, and AI for design in extreme environments</h2>
+      <p>My research asks a single guiding question: <em>how can advanced experimental techniques and a broad spectrum of computational models be systematically integrated into engineering design?</em> To answer it, I combine scientific machine learning with high-strain-rate experimentation and computational mechanics across four connected thrusts.</p>
+    </div>
+    <div class="vision-list vision-row reveal">
+      <div class="vision-item"><h4><span>01</span>Characterize</h4><p>Material mechanics under extreme dynamic environments via high-rate, multi-axial experiments.</p></div>
+      <div class="vision-item"><h4><span>02</span>Model</h4><p>Physics-based surrogate models of nonlinear constitutive behavior with quantified uncertainty.</p></div>
+      <div class="vision-item"><h4><span>03</span>Scale</h4><p>Efficient computational implementation of advanced models for large-scale simulation.</p></div>
+      <div class="vision-item"><h4><span>04</span>Design</h4><p>Integrated multi-material, multi-physics design across high-dimensional design spaces.</p></div>
+    </div>
+    <p class="subhead">Four connected thrusts</p>
+    <div class="streams">
+
+      <article class="stream reveal">
+        <div class="stream-fig"><img src="thrust1.png" alt="Domain-slicing GPU parallelization schematic for scalable neural topology optimization"></div>
+        <div class="stream-body">
+          <div class="stream-num">THRUST 01</div>
+          <h3>Physics-Based Large-Scale Structural Design</h3>
+          <p>A scalable, mesh-free neural framework for stress-constrained topology optimization — using additive gradients to push physics-informed structural design to large-scale problems that classical solvers struggle to reach.</p>
+          <div class="stream-tags"><span class="tag">Topology Optimization</span><span class="tag">Neural PDE Solvers</span><span class="tag">Stress Constraints</span></div>
+        </div>
+      </article>
+
+      <article class="stream reveal">
+        <div class="stream-fig"><img src="thrust2.png" alt="Physics-informed Gaussian-process framework for multi-material multi-physics topology optimization"></div>
+        <div class="stream-body">
+          <div class="stream-num">THRUST 02</div>
+          <h3>ML-Based Multi-Physics, Multi-Material Topology Optimization</h3>
+          <p>Physics-informed Gaussian-process priors as a mesh-free surrogate for FEM, with continuous adjoint sensitivity analysis — enabling compliance minimization and multi-material, multi-physics design under thermo-mechanical loads.</p>
+          <div class="stream-tags"><span class="tag">Gaussian Processes</span><span class="tag">Multi-Physics</span><span class="tag">Adjoint Sensitivity</span></div>
+        </div>
+      </article>
+
+      <article class="stream reveal">
+        <div class="stream-fig"><img src="thrust3.png" alt="Pressure-shear plate-impact experimental configuration for granular ceramic flow"></div>
+        <div class="stream-body">
+          <div class="stream-num">THRUST 03</div>
+          <h3>Multi-Axial Granular Flow of Ceramics under High Loading Rates</h3>
+          <p>Pressure-shear plate-impact experiments driving ceramic powders to ultra-high strain rates (10⁶–10⁷ s⁻¹) under combined normal and shear loading — revealing deformation and fragmentation mechanisms and calibrating advanced constitutive models.</p>
+          <div class="stream-tags"><span class="tag">Plate Impact</span><span class="tag">Granular Mechanics</span><span class="tag">Boron Carbide</span></div>
+        </div>
+      </article>
+
+      <article class="stream reveal">
+        <div class="stream-fig"><img src="thrust4.jpg" alt="EBSD orientation maps of ultrafine-grained titanium microstructure"></div>
+        <div class="stream-body">
+          <div class="stream-num">THRUST 04</div>
+          <h3>High-Strain-Rate Characterization of Metallic Materials</h3>
+          <p>Rate- and temperature-dependent characterization of ultrafine-grained titanium and ECAE-processed Mg-Al alloys across a broad range of strain rates, linking microstructure to hardening behavior and dynamic mechanical response.</p>
+          <div class="stream-tags"><span class="tag">Kolsky Bar</span><span class="tag">Ultrafine-Grained Ti</span><span class="tag">Mg-Al Alloys</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Publications</p>
+      <h2>Peer-reviewed journal articles</h2>
+      <p>Author names with <b style="color:var(--text)">Sun, X.</b> in bold. Selected journal articles below; conference proceedings and works in progress follow.</p>
+    </div>
+    <div class="pub-list reveal">
+
+      <div class="pub"><div class="idx">01</div>
+        <div><div class="title">Multi-Material Multi-Physics Topology Optimization with Physics-Informed GP Priors</div>
+        <div class="authors"><b>Sun, X.</b>, Bostanabad, R., et al.</div></div>
+        <div class="venue">CMAME<small>2026</small></div></div>
+
+      <div class="pub"><div class="idx">02</div>
+        <div><div class="title">Compliance Minimization via Physics-Informed Gaussian Processes</div>
+        <div class="authors"><b>Sun, X.</b>, Yousefpour, A., et al.</div></div>
+        <div class="venue">Struct. Multidiscip. Optim.<small>2025</small></div></div>
+
+      <div class="pub"><div class="idx">03</div>
+        <div><div class="title">Simultaneous Calibration of an Arbitrary Number of Multi-Response Computer Models</div>
+        <div class="authors">Johnson, T., Eweis-Labolle, J., <b>Sun, X.</b>, Bostanabad, R.</div></div>
+        <div class="venue">J. Mech. Design<small>2025</small></div></div>
+
+      <div class="pub"><div class="idx">04</div>
+        <div><div class="title">Experimental Characterization of the Large-Deformation, Time- and Temperature-Dependent Response of Open-Cell Polymer Foams</div>
+        <div class="authors">Tao, J., <b>Sun, X.</b>, Franck, C.</div></div>
+        <div class="venue">Strain<small>2023</small></div></div>
+
+      <div class="pub"><div class="idx">05</div>
+        <div><div class="title">Properties and Hardening Behavior of Equal-Channel Angular Extrusion Processed Mg-Al Binary Alloys</div>
+        <div class="authors"><b>Sun, X.</b>, Ramesh, K.T., Kecskes, L.</div></div>
+        <div class="venue">Mater. Charact.<small>2023</small></div></div>
+
+      <div class="pub"><div class="idx">06</div>
+        <div><div class="title">Effects of Particle Size, Shape and Strain Rate on the Normal Compaction of an Advanced Ceramic</div>
+        <div class="authors"><b>Sun, X.</b>, Ramesh, K.T.</div></div>
+        <div class="venue">Powder Technol.<small>2023</small></div></div>
+
+      <div class="pub"><div class="idx">07</div>
+        <div><div class="title">Granular Flow of an Advanced Ceramic under Ultra-High Strain Rates and High Pressures</div>
+        <div class="authors"><b>Sun, X.</b>, Ramesh, K.T., et al.</div></div>
+        <div class="venue">JMPS<small>2020</small></div></div>
+
+      <div class="pub"><div class="idx">08</div>
+        <div><div class="title">Dynamic Failure Mechanisms of Granular Boron Carbide under Multi-Axial High-Strain-Rate Loading</div>
+        <div class="authors">Chauhan, A., <b>Sun, X.</b>, Ramesh, K.T., Hemker, K.</div></div>
+        <div class="venue">Scripta Mater.<small>2019</small></div></div>
+
+      <div class="pub"><div class="idx">09</div>
+        <div><div class="title">A Comparative Study on the Microstructure and Mechanical Behavior of Titanium: Ultrafine Grain vs. Coarse Grain</div>
+        <div class="authors"><b>Sun, X.</b>, Guo, Y., Wei, Q., et al.</div></div>
+        <div class="venue">Mater. Sci. Eng. A<small>2016</small></div></div>
+
+      <div class="pub"><div class="idx">10</div>
+        <div><div class="title">Compressive Responses of Ultrafine-Grained Titanium within a Broad Range of Strain Rates and Temperatures</div>
+        <div class="authors">Guo, Y., <b>Sun, X.</b>, Wei, Q., et al.</div></div>
+        <div class="venue">Mech. Mater.<small>2017</small></div></div>
+
+    </div>
+
+    <p class="subhead">Under review / in preparation</p>
+    <div class="pub-list reveal">
+      <div class="pub"><div class="idx">—</div>
+        <div><div class="title">Scalable Stress-Constrained Neural Topology Optimization via Additive Gradients</div>
+        <div class="authors"><b>Sun, X.</b>, Bostanabad, R., et al.</div></div>
+        <div class="venue">to CMAME<small>in prep.</small></div></div>
+      <div class="pub"><div class="idx">—</div>
+        <div><div class="title">Thermoviscoelastic Characterization of an Open-Cell Polyurethane Foam under a Variety of Loading Rates and Temperatures</div>
+        <div class="authors"><b>Sun, X.</b>, Franck, C., et al.</div></div>
+        <div class="venue">to JMPS<small>in prep.</small></div></div>
+      <div class="pub"><div class="idx">—</div>
+        <div><div class="title">On the Importance of Geometric Nonlinearity and Temperature-Dependent Properties in Multi-Material Thermo-Mechanical Topology Optimization</div>
+        <div class="authors">Hosseinmardi, S., <b>Sun, X.</b>, et al.</div></div>
+        <div class="venue">J. Mech. Design<small>under review</small></div></div>
+    </div>
+
+    <p class="subhead">Conference proceedings</p>
+    <div class="pub-list reveal">
+      <div class="pub"><div class="idx">—</div>
+        <div><div class="title">Localized Physics-Informed Gaussian Processes with Curriculum Training for Topology Optimization</div>
+        <div class="authors">Yousefpour, A., <b>Sun, X.</b>, et al.</div></div>
+        <div class="venue">IDETC<small>2025</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AWARDS ============ -->
+<section id="awards">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Recognition</p>
+      <h2>Awards &amp; achievements</h2>
+    </div>
+    <div class="card reveal">
+      <div class="award"><div class="yr">2026</div><div class="txt">American Academy of Mechanics Travel Fellowship<small>U.S. National Congress on Theoretical and Applied Mechanics, Pasadena, CA</small></div></div>
+      <div class="award"><div class="yr">2025</div><div class="txt">Paper of Distinction<small>International Design Engineering Technical Conferences (IDETC)</small></div></div>
+      <div class="award"><div class="yr">2020</div><div class="txt">Travel Award<small>44th International Conference &amp; Expo on Advanced Ceramics &amp; Composites</small></div></div>
+      <div class="award"><div class="yr">2015–16</div><div class="txt">Graduate Fellowship<small>Johns Hopkins University</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TALKS ============ -->
+<section id="talks" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Dissemination</p>
+      <h2>Invited talks &amp; conference presentations</h2>
+    </div>
+    <div class="two-col">
+      <div class="card reveal">
+        <div class="talk"><div class="t">Multi-Material Multi-Physics Topology Optimization with Physics-Informed GP Priors</div><div class="m">Invited seminar · USACM Student Chapter · Dec 2025</div></div>
+        <div class="talk"><div class="t">Compliance Minimization via Physics-Informed Gaussian Processes</div><div class="m">Engineering Mechanics Institute Conf. · Anaheim, CA · Jun 2025</div></div>
+        <div class="talk"><div class="t">Temperature-Rate-Dependent Viscoelastic Foam: Characterization and Model</div><div class="m">SEM Annual Conference · Pittsburgh, PA · Jun 2022</div></div>
+        <div class="talk"><div class="t">Temperature-Rate-Dependent Viscoelastic Foam: Characterization and Model</div><div class="m">19th U.S. National Congress on TAM · Austin, TX · Jun 2022</div></div>
+      </div>
+      <div class="card reveal">
+        <div class="talk"><div class="t">Particle Size Effect on Dynamic Granular Flow of Boron Carbide</div><div class="m">44th ICACC · Daytona Beach, FL · Jan 2020</div></div>
+        <div class="talk"><div class="t">Shear-Enhanced Dynamic Compaction of a Granular Ceramic</div><div class="m">APS Shock Compression of Condensed Matter · Portland, OR · Jun 2019</div></div>
+        <div class="talk"><div class="t">Extreme Fast Granular Flow of Boron Carbide by Pressure-Shear Plate Impact</div><div class="m">43rd ICACC · Daytona Beach, FL · Jan 2019</div></div>
+        <div class="talk"><div class="t">High-Strain-Rate Multi-Axial Loading Behavior of Granular Boron Carbide</div><div class="m">42nd ICACC · Daytona Beach, FL · Jan 2018</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE / EDUCATION ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Path so far</p>
+      <h2>Experience &amp; education</h2>
+    </div>
+    <div class="two-col">
+      <div class="reveal">
+        <p class="subhead" style="margin-top:0">Appointments</p>
+        <div class="timeline">
+          <div class="tl-item"><div class="yr">2026 — Present</div><h4>Northwestern University</h4><div class="role">Research Associate · <b>with Prof. Wei Chen</b> — Autonomous material discovery with AI</div></div>
+          <div class="tl-item"><div class="yr">2024 — 2026</div><h4>University of California, Irvine</h4><div class="role">Postdoctoral Researcher · <b>with Prof. Ramin Bostanabad</b> — Materials modeling under uncertainty; multi-material, multi-physics topology optimization</div></div>
+          <div class="tl-item"><div class="yr">2023 — 2024</div><h4>Corning Science &amp; Technology</h4><div class="role">Research Scientist, Applied Mechanics Modeling — Computational &amp; experimental analysis of glass reliability</div></div>
+          <div class="tl-item"><div class="yr">2021 — 2023</div><h4>University of Wisconsin–Madison</h4><div class="role">Research Associate · <b>with Profs. Christian Franck &amp; David Henann</b> — Characterization &amp; constitutive modeling of viscoelastic foams</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="subhead" style="margin-top:0">Education</p>
+        <div class="timeline">
+          <div class="tl-item"><div class="yr">2015 — 2020</div><h4>Johns Hopkins University</h4><div class="role">Ph.D., Mechanical Engineering (Mechanics of Materials) · <b>Advisor: Prof. K.T. Ramesh</b><br>Thesis: Granular Flow of an Advanced Ceramic under Extreme Multi-Axial Loading</div></div>
+          <div class="tl-item"><div class="yr">2009 — 2015</div><h4>Northwestern Polytechnical University</h4><div class="role">B.Eng., Aeronautical Engineering · M.Eng., Solid Mechanics · <b>Advisor: Prof. Yulong Li</b><br>M.S. Thesis: Fabrication &amp; Mechanical Properties of Ultrafine-Grained Titanium</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="alt contact">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center">Get in touch</p>
+    <h2>Let's collaborate<span class="accent-dot">.</span></h2>
+    <p>Interested in scientific ML for mechanics, high-rate experiments, or physics-informed design? I'm always happy to connect.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn primary" href="mailto:alex.sun@northwestern.edu">alex.sun@northwestern.edu</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=crHvJ64AAAAJ&hl=en" target="_blank">Google Scholar</a>
+      <a class="btn" href="CV.pdf" target="_blank">Curriculum Vitae</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Xiangyu (Alex) Sun · Machine Learning for Mechanics · ml4mechanics.com</div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// nav shadow
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20));
+// mobile menu
+const t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
+t.addEventListener('click',()=>l.classList.toggle('open'));
+l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));
+// reveal on scroll
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// active nav link
+const secs=[...document.querySelectorAll('section[id]')];
+const links=[...document.querySelectorAll('.nav-links a:not(.cv)')];
+const spy=new IntersectionObserver((es)=>es.forEach(e=>{
+  if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));}
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>
