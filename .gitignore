@@ -1,0 +1,5 @@
+# Files that stay on this computer and are never published to the website
+.DS_Store
+Papers/
+CV_Sun.pdf
+PUBLISH.command

@@ -211,6 +211,40 @@ section.alt{background:var(--bg-2)}
 footer{border-top:1px solid var(--border);padding:30px 0;color:var(--faint);font-size:.82rem;text-align:center}
 footer a{color:var(--muted)}
 
+/* lead research card */
+.stream.lead{grid-template-columns:1fr;gap:26px;padding:30px;border-color:rgba(167,139,250,.38);
+  background:linear-gradient(160deg,rgba(124,92,255,.10),rgba(255,255,255,.03))}
+.stream.lead .stream-body h3{font-size:1.55rem;margin-bottom:14px}
+.stream.lead .stream-body p{max-width:78ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 18px}
+.stats div{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:rgba(12,10,23,.35)}
+.stats b{display:block;font-family:var(--display);font-size:1.45rem;font-weight:600;color:var(--text);line-height:1.2}
+.stats span{display:block;color:var(--muted);font-size:.82rem;margin-top:4px;line-height:1.45}
+.lead-figs{display:grid;grid-template-columns:1.9fr 1fr;gap:18px;align-items:stretch}
+.lead-figs figure{margin:0;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
+.lead-figs img{width:100%;flex:1;min-height:0;object-fit:contain;padding:10px;background:#fff}
+.lead-figs figcaption{background:var(--bg-2);color:var(--muted);font-size:.8rem;line-height:1.5;padding:11px 14px;border-top:1px solid var(--border)}
+.stream-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.stream-links span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+.stream-links a{font-family:var(--mono);font-size:.72rem;color:var(--accent);border:1px solid rgba(167,139,250,.35);padding:5px 10px;border-radius:100px;transition:background .2s,color .2s}
+.stream-links a:hover{background:rgba(167,139,250,.14);color:var(--text)}
+.stream.lead .stream-links a{font-size:.8rem;padding:8px 14px}
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr}
+  .lead-figs{grid-template-columns:1fr}
+  .stream.lead{padding:22px}
+}
+/* pillars: four in a row (the later .vision-list rule was overriding the grid) */
+.vision-list.vision-row{display:grid}
+/* publication links */
+.pub .title a{transition:color .2s}
+.pub .title a:hover{color:var(--accent)}
+.pub .meta{color:var(--faint);font-size:.82rem;margin-top:5px}
+.pub .meta i{color:var(--muted)}
+.pub .meta a{color:var(--accent);word-break:break-word}
+.pub .meta a:hover{text-decoration:underline}
+.badge{display:inline-block;font-family:var(--mono);font-size:.68rem;color:var(--accent-3);border:1px solid rgba(34,211,238,.4);padding:1px 8px;border-radius:100px}
+
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -263,7 +297,7 @@ footer a{color:var(--muted)}
     <div class="bio reveal">
       <p class="eyebrow">About</p>
       <h2>Research associate in computational mechanics &amp; scientific ML</h2>
-      <p>I am a Research Associate in Mechanical Engineering at <b>Northwestern University</b>, working with Prof. Wei Chen on autonomous material discovery with AI. Previously, I was a postdoctoral researcher at <b>UC Irvine</b>, a research scientist at <b>Corning Science &amp; Technology</b>, and a research associate at <b>UW–Madison</b>. I earned my <b>Ph.D. in Mechanical Engineering</b> (Mechanics of Materials) from <b>Johns Hopkins University</b>.</p>
+      <p>I am a Research Associate in Mechanical Engineering at <b>Northwestern University</b>, working with Prof. Wei Chen on AI-enabled adaptive learning for autonomous materials design. Previously, I was a postdoctoral researcher at <b>UC Irvine</b>, a research scientist at <b>Corning Incorporated</b>, and a research associate at <b>UW–Madison</b>. I earned my <b>Ph.D. in Mechanical Engineering</b> (Mechanics of Materials) from <b>Johns Hopkins University</b>.</p>
       <dl class="facts">
         <div><dt>Position</dt><dd>Research Associate, Northwestern University</dd></div>
         <div><dt>Ph.D.</dt><dd>Johns Hopkins University</dd></div>
@@ -291,13 +325,23 @@ footer a{color:var(--muted)}
     <p class="subhead">Four connected thrusts</p>
     <div class="streams">
 
-      <article class="stream reveal">
-        <div class="stream-fig"><img src="thrust1.png" alt="Domain-slicing GPU parallelization schematic for scalable neural topology optimization"></div>
+      <article class="stream lead reveal" id="large-scale-to">
         <div class="stream-body">
-          <div class="stream-num">THRUST 01</div>
-          <h3>Physics-Based Large-Scale Structural Design</h3>
-          <p>A scalable, mesh-free neural framework for stress-constrained topology optimization — using additive gradients to push physics-informed structural design to large-scale problems that classical solvers struggle to reach.</p>
-          <div class="stream-tags"><span class="tag">Topology Optimization</span><span class="tag">Neural PDE Solvers</span><span class="tag">Stress Constraints</span></div>
+          <div class="stream-num">THRUST 01 · LATEST WORK</div>
+          <h3>Large-Scale Stress-Constrained Topology Optimization</h3>
+          <p>A stress limit must hold at every point of a structure. The number of constraints therefore grows with the resolution and classical solvers become very costly in 3D. Our simultaneous neural topology optimization (SNTO) framework represents the displacement, adjoint and density fields with three neural networks and trains them together in a single loop.</p>
+          <p>The loss is a sum over collocation points. Its gradient can be split across GPUs and accumulated slice by slice without any interface conditions. SNTO solves 3D stress-constrained designs with up to eight million collocation points on eight GPUs. In 2D it gives sharper and lighter designs than a finite element baseline at a comparable stress level.</p>
+          <div class="stats">
+            <div><b>8M</b><span>collocation points in 3D designs</span></div>
+            <div><b>8 GPUs</b><span>training time falls nearly in proportion to the GPU count</span></div>
+            <div><b>3 networks</b><span>state, adjoint and design fields trained in one loop</span></div>
+          </div>
+          <div class="stream-links"><a href="https://arxiv.org/abs/2610.28703" target="_blank" rel="noopener">Preprint · arXiv:2610.28703</a><a href="https://github.com/Bostanabad-Research-Group/Scalable-Stress-TO" target="_blank" rel="noopener">Code on GitHub</a></div>
+          <div class="stream-tags"><span class="tag">Topology Optimization</span><span class="tag">Stress Constraints</span><span class="tag">Physics-Informed ML</span><span class="tag">Multi-GPU Training</span></div>
+        </div>
+        <div class="lead-figs">
+          <figure><img src="snto-3d.png" alt="Optimized 3D L-beam and portal frame designs from SNTO at 500K, 1M, 2M, 4M and 8M collocation points"><figcaption>Optimized 3D L-beam (top) and portal frame (bottom). The main features stay the same as the resolution grows from 500K to 8M collocation points.</figcaption></figure>
+          <figure><img src="thrust1.png" alt="Multi-GPU training scheme: the design domain is split into sub-slices that are swept in sequence on each GPU"><figcaption>Multi-GPU training. The domain is split across GPUs and each part is swept in small sub-slices to limit peak memory.</figcaption></figure>
         </div>
       </article>
 
@@ -307,6 +351,7 @@ footer a{color:var(--muted)}
           <div class="stream-num">THRUST 02</div>
           <h3>ML-Based Multi-Physics, Multi-Material Topology Optimization</h3>
           <p>Physics-informed Gaussian-process priors as a mesh-free surrogate for FEM, with continuous adjoint sensitivity analysis — enabling compliance minimization and multi-material, multi-physics design under thermo-mechanical loads.</p>
+          <div class="stream-links"><span>Papers</span><a href="https://doi.org/10.1016/j.cma.2026.119163" target="_blank" rel="noopener">CMAME 2026</a><a href="https://doi.org/10.1007/s00158-025-04179-5" target="_blank" rel="noopener">Struct. Multidiscip. Optim. 2025</a><a href="https://doi.org/10.1115/1.4070989" target="_blank" rel="noopener">J. Mech. Design 2026</a></div>
           <div class="stream-tags"><span class="tag">Gaussian Processes</span><span class="tag">Multi-Physics</span><span class="tag">Adjoint Sensitivity</span></div>
         </div>
       </article>
@@ -317,6 +362,7 @@ footer a{color:var(--muted)}
           <div class="stream-num">THRUST 03</div>
           <h3>Multi-Axial Granular Flow of Ceramics under High Loading Rates</h3>
           <p>Pressure-shear plate-impact experiments driving ceramic powders to ultra-high strain rates (10⁶–10⁷ s⁻¹) under combined normal and shear loading — revealing deformation and fragmentation mechanisms and calibrating advanced constitutive models.</p>
+          <div class="stream-links"><span>Papers</span><a href="https://doi.org/10.1016/j.jmps.2020.104031" target="_blank" rel="noopener">JMPS 2020</a><a href="https://doi.org/10.1016/j.powtec.2023.118243" target="_blank" rel="noopener">Powder Technol. 2023</a><a href="https://doi.org/10.1016/j.scriptamat.2019.08.003" target="_blank" rel="noopener">Scripta Mater. 2019</a></div>
           <div class="stream-tags"><span class="tag">Plate Impact</span><span class="tag">Granular Mechanics</span><span class="tag">Boron Carbide</span></div>
         </div>
       </article>
@@ -327,6 +373,7 @@ footer a{color:var(--muted)}
           <div class="stream-num">THRUST 04</div>
           <h3>High-Strain-Rate Characterization of Metallic Materials</h3>
           <p>Rate- and temperature-dependent characterization of ultrafine-grained titanium and ECAE-processed Mg-Al alloys across a broad range of strain rates, linking microstructure to hardening behavior and dynamic mechanical response.</p>
+          <div class="stream-links"><span>Papers</span><a href="https://doi.org/10.1016/j.msea.2016.05.093" target="_blank" rel="noopener">Mater. Sci. Eng. A 2016</a><a href="https://doi.org/10.1016/j.mechmat.2017.07.015" target="_blank" rel="noopener">Mech. Mater. 2017</a><a href="https://doi.org/10.1016/j.matchar.2022.112514" target="_blank" rel="noopener">Mater. Charact. 2023</a></div>
           <div class="stream-tags"><span class="tag">Kolsky Bar</span><span class="tag">Ultrafine-Grained Ti</span><span class="tag">Mg-Al Alloys</span></div>
         </div>
       </article>
@@ -340,85 +387,142 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Publications</p>
-      <h2>Peer-reviewed journal articles</h2>
-      <p>Author names with <b style="color:var(--text)">Sun, X.</b> in bold. Selected journal articles below; conference proceedings and works in progress follow.</p>
+      <h2>Journal articles, preprints and conference papers</h2>
+      <p>12 peer-reviewed journal articles (6 first-authored), 2 preprints, 4 peer-reviewed conference papers and 1 manuscript in preparation. My name is shown as <b style="color:var(--text)">Sun, X.</b> in bold. Each title links to the paper.</p>
     </div>
+
+    <p class="subhead" style="margin-top:0">Journal articles</p>
     <div class="pub-list reveal">
 
       <div class="pub"><div class="idx">01</div>
-        <div><div class="title">Multi-Material Multi-Physics Topology Optimization with Physics-Informed GP Priors</div>
-        <div class="authors"><b>Sun, X.</b>, Bostanabad, R., et al.</div></div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.cma.2026.119163" target="_blank" rel="noopener">Multi-Material Multi-Physics Topology Optimization with Physics-Informed Gaussian Process Priors</a></div>
+        <div class="authors"><b>Sun, X.</b>, Hosseinmardi, S., Yousefpour, A., Bostanabad, R.</div>
+        <div class="meta"><i>Computer Methods in Applied Mechanics and Engineering</i>, 461:119163 · <a href="https://doi.org/10.1016/j.cma.2026.119163" target="_blank" rel="noopener">doi:10.1016/j.cma.2026.119163</a></div></div>
         <div class="venue">CMAME<small>2026</small></div></div>
 
       <div class="pub"><div class="idx">02</div>
-        <div><div class="title">Compliance Minimization via Physics-Informed Gaussian Processes</div>
-        <div class="authors"><b>Sun, X.</b>, Yousefpour, A., et al.</div></div>
-        <div class="venue">Struct. Multidiscip. Optim.<small>2025</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1115/1.4070989" target="_blank" rel="noopener">Physics-Informed Gaussian Processes with Localized Features for Topology Optimization</a></div>
+        <div class="authors">Yousefpour, A., Hosseinmardi, S., <b>Sun, X.</b>, Bostanabad, R.</div>
+        <div class="meta"><i>Journal of Mechanical Design</i>, 148(2):021715 · <a href="https://doi.org/10.1115/1.4070989" target="_blank" rel="noopener">doi:10.1115/1.4070989</a></div></div>
+        <div class="venue">J. Mech. Design<small>2026</small></div></div>
 
       <div class="pub"><div class="idx">03</div>
-        <div><div class="title">Simultaneous Calibration of an Arbitrary Number of Multi-Response Computer Models</div>
-        <div class="authors">Johnson, T., Eweis-Labolle, J., <b>Sun, X.</b>, Bostanabad, R.</div></div>
-        <div class="venue">J. Mech. Design<small>2025</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1115/1.4070128" target="_blank" rel="noopener">Simultaneous Calibration of an Arbitrary Number of Multiresponse Computer Models</a></div>
+        <div class="authors">Johnson, T. R., Eweis-Labolle, J. T., <b>Sun, X.</b>, Bostanabad, R.</div>
+        <div class="meta"><i>Journal of Mechanical Design</i>, 148(2):021705 · <a href="https://doi.org/10.1115/1.4070128" target="_blank" rel="noopener">doi:10.1115/1.4070128</a></div></div>
+        <div class="venue">J. Mech. Design<small>2026</small></div></div>
 
       <div class="pub"><div class="idx">04</div>
-        <div><div class="title">Experimental Characterization of the Large-Deformation, Time- and Temperature-Dependent Response of Open-Cell Polymer Foams</div>
-        <div class="authors">Tao, J., <b>Sun, X.</b>, Franck, C.</div></div>
-        <div class="venue">Strain<small>2023</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.sna.2026.117501" target="_blank" rel="noopener">Single-Sided Capacitive Pressure Sensor with Tunable Performance over a Wide Pressure Range</a></div>
+        <div class="authors">Barton, V., Tewani, H., <b>Sun, X.</b>, Franck, C., Prabhakar, P., Andrews, J.</div>
+        <div class="meta"><i>Sensors and Actuators A: Physical</i>, 400:117501 · <a href="https://doi.org/10.1016/j.sna.2026.117501" target="_blank" rel="noopener">doi:10.1016/j.sna.2026.117501</a></div></div>
+        <div class="venue">Sens. Actuators A<small>2026</small></div></div>
 
       <div class="pub"><div class="idx">05</div>
-        <div><div class="title">Properties and Hardening Behavior of Equal-Channel Angular Extrusion Processed Mg-Al Binary Alloys</div>
-        <div class="authors"><b>Sun, X.</b>, Ramesh, K.T., Kecskes, L.</div></div>
-        <div class="venue">Mater. Charact.<small>2023</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1007/s00158-025-04179-5" target="_blank" rel="noopener">Compliance Minimization via Physics-Informed Gaussian Processes</a></div>
+        <div class="authors"><b>Sun, X.</b>, Yousefpour, A., Hosseinmardi, S., Bostanabad, R.</div>
+        <div class="meta"><i>Structural and Multidisciplinary Optimization</i>, 68(12):259 · <a href="https://doi.org/10.1007/s00158-025-04179-5" target="_blank" rel="noopener">doi:10.1007/s00158-025-04179-5</a></div></div>
+        <div class="venue">Struct. Multidiscip. Optim.<small>2025</small></div></div>
 
       <div class="pub"><div class="idx">06</div>
-        <div><div class="title">Effects of Particle Size, Shape and Strain Rate on the Normal Compaction of an Advanced Ceramic</div>
-        <div class="authors"><b>Sun, X.</b>, Ramesh, K.T.</div></div>
-        <div class="venue">Powder Technol.<small>2023</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1111/str.12478" target="_blank" rel="noopener">Experimental Approach for Characterizing the Nonlinear, Time- and Temperature-Dependent Constitutive Response of Open-Cell Polyurethane Foams</a></div>
+        <div class="authors">Tao, J., <b>Sun, X.</b>, Franck, C.</div>
+        <div class="meta"><i>Strain</i>, 60(6):e12478 · <a href="https://doi.org/10.1111/str.12478" target="_blank" rel="noopener">doi:10.1111/str.12478</a></div></div>
+        <div class="venue">Strain<small>2024</small></div></div>
 
       <div class="pub"><div class="idx">07</div>
-        <div><div class="title">Granular Flow of an Advanced Ceramic under Ultra-High Strain Rates and High Pressures</div>
-        <div class="authors"><b>Sun, X.</b>, Ramesh, K.T., et al.</div></div>
-        <div class="venue">JMPS<small>2020</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.powtec.2023.118243" target="_blank" rel="noopener">Effects of Particle Size, Shape and Loading Rate on the Normal Compaction of an Advanced Granular Ceramic</a></div>
+        <div class="authors"><b>Sun, X.</b>, Kuwik, B. S., Yang, Q., Chocron, S., Hurley, R. C., Haber, R. A., LaSalvia, J. C., Ramesh, K. T.</div>
+        <div class="meta"><i>Powder Technology</i>, 417:118243 · <a href="https://doi.org/10.1016/j.powtec.2023.118243" target="_blank" rel="noopener">doi:10.1016/j.powtec.2023.118243</a></div></div>
+        <div class="venue">Powder Technol.<small>2023</small></div></div>
 
       <div class="pub"><div class="idx">08</div>
-        <div><div class="title">Dynamic Failure Mechanisms of Granular Boron Carbide under Multi-Axial High-Strain-Rate Loading</div>
-        <div class="authors">Chauhan, A., <b>Sun, X.</b>, Ramesh, K.T., Hemker, K.</div></div>
-        <div class="venue">Scripta Mater.<small>2019</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.matchar.2022.112514" target="_blank" rel="noopener">Properties and Hardening Behavior of Equal Channel Angular Extrusion Processed Mg–Al Binary Alloys</a></div>
+        <div class="authors"><b>Sun, X.</b>, Wu, D.-Y., Kang, M., Ramesh, K. T., Kecskes, L. J.</div>
+        <div class="meta"><i>Materials Characterization</i>, 195:112514 · <a href="https://doi.org/10.1016/j.matchar.2022.112514" target="_blank" rel="noopener">doi:10.1016/j.matchar.2022.112514</a></div></div>
+        <div class="venue">Mater. Charact.<small>2023</small></div></div>
 
       <div class="pub"><div class="idx">09</div>
-        <div><div class="title">A Comparative Study on the Microstructure and Mechanical Behavior of Titanium: Ultrafine Grain vs. Coarse Grain</div>
-        <div class="authors"><b>Sun, X.</b>, Guo, Y., Wei, Q., et al.</div></div>
-        <div class="venue">Mater. Sci. Eng. A<small>2016</small></div></div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.jmps.2020.104031" target="_blank" rel="noopener">Granular Flow of an Advanced Ceramic under Ultra-High Strain Rates and High Pressures</a></div>
+        <div class="authors"><b>Sun, X.</b>, Chauhan, A., Mallick, D. D., Tonge, A. L., McCauley, J. W., Hemker, K. J., LaSalvia, J. C., Ramesh, K. T.</div>
+        <div class="meta"><i>Journal of the Mechanics and Physics of Solids</i>, 143:104031 · <a href="https://doi.org/10.1016/j.jmps.2020.104031" target="_blank" rel="noopener">doi:10.1016/j.jmps.2020.104031</a></div></div>
+        <div class="venue">JMPS<small>2020</small></div></div>
 
       <div class="pub"><div class="idx">10</div>
-        <div><div class="title">Compressive Responses of Ultrafine-Grained Titanium within a Broad Range of Strain Rates and Temperatures</div>
-        <div class="authors">Guo, Y., <b>Sun, X.</b>, Wei, Q., et al.</div></div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.scriptamat.2019.08.003" target="_blank" rel="noopener">Dynamic Failure Mechanisms of Granular Boron Carbide under Multi-Axial High-Strain-Rate Loading</a></div>
+        <div class="authors">Chauhan, A., <b>Sun, X.</b>, Ramesh, K. T., Hemker, K. J.</div>
+        <div class="meta"><i>Scripta Materialia</i>, 173:125–128 · <a href="https://doi.org/10.1016/j.scriptamat.2019.08.003" target="_blank" rel="noopener">doi:10.1016/j.scriptamat.2019.08.003</a></div></div>
+        <div class="venue">Scripta Mater.<small>2019</small></div></div>
+
+      <div class="pub"><div class="idx">11</div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.mechmat.2017.07.015" target="_blank" rel="noopener">Compressive Responses of Ultrafine-Grained Titanium within a Broad Range of Strain Rates and Temperatures</a></div>
+        <div class="authors">Guo, Y., <b>Sun, X.</b>, Wei, Q., Li, Y.</div>
+        <div class="meta"><i>Mechanics of Materials</i>, 115:22–33 · <a href="https://doi.org/10.1016/j.mechmat.2017.07.015" target="_blank" rel="noopener">doi:10.1016/j.mechmat.2017.07.015</a></div></div>
         <div class="venue">Mech. Mater.<small>2017</small></div></div>
 
+      <div class="pub"><div class="idx">12</div>
+        <div><div class="title"><a href="https://doi.org/10.1016/j.msea.2016.05.093" target="_blank" rel="noopener">A Comparative Study on the Microstructure and Mechanical Behavior of Titanium: Ultrafine Grain vs. Coarse Grain</a></div>
+        <div class="authors"><b>Sun, X.</b>, Guo, Y., Wei, Q., Li, Y., Zhang, S.</div>
+        <div class="meta"><i>Materials Science and Engineering: A</i>, 669:226–245 · <a href="https://doi.org/10.1016/j.msea.2016.05.093" target="_blank" rel="noopener">doi:10.1016/j.msea.2016.05.093</a></div></div>
+        <div class="venue">Mater. Sci. Eng. A<small>2016</small></div></div>
+
     </div>
 
-    <p class="subhead">Under review / in preparation</p>
+    <p class="subhead">Preprints</p>
     <div class="pub-list reveal">
-      <div class="pub"><div class="idx">—</div>
-        <div><div class="title">Scalable Stress-Constrained Neural Topology Optimization via Additive Gradients</div>
-        <div class="authors"><b>Sun, X.</b>, Bostanabad, R., et al.</div></div>
-        <div class="venue">to CMAME<small>in prep.</small></div></div>
-      <div class="pub"><div class="idx">—</div>
-        <div><div class="title">Thermoviscoelastic Characterization of an Open-Cell Polyurethane Foam under a Variety of Loading Rates and Temperatures</div>
-        <div class="authors"><b>Sun, X.</b>, Franck, C., et al.</div></div>
-        <div class="venue">to JMPS<small>in prep.</small></div></div>
-      <div class="pub"><div class="idx">—</div>
-        <div><div class="title">On the Importance of Geometric Nonlinearity and Temperature-Dependent Properties in Multi-Material Thermo-Mechanical Topology Optimization</div>
-        <div class="authors">Hosseinmardi, S., <b>Sun, X.</b>, et al.</div></div>
-        <div class="venue">J. Mech. Design<small>under review</small></div></div>
+
+      <div class="pub"><div class="idx">P1</div>
+        <div><div class="title"><a href="https://arxiv.org/abs/2610.28703" target="_blank" rel="noopener">Scalable Stress-Constrained Topology Optimization: A Simultaneous Approach Based on Machine Learning</a></div>
+        <div class="authors"><b>Sun, X.</b>, Hosseinmardi, S., Bostanabad, R.</div>
+        <div class="meta"><a href="https://arxiv.org/abs/2610.28703" target="_blank" rel="noopener">arXiv:2610.28703</a> · Oct 2026 · <a href="https://github.com/Bostanabad-Research-Group/Scalable-Stress-TO" target="_blank" rel="noopener">Code</a></div></div>
+        <div class="venue">arXiv<small>2026</small></div></div>
+
+      <div class="pub"><div class="idx">P2</div>
+        <div><div class="title"><a href="https://arxiv.org/abs/2608.10344" target="_blank" rel="noopener">On the Importance of Geometric Nonlinearity and Temperature-Dependent Properties in Multi-Material Thermo-Mechanical Topology Optimization</a></div>
+        <div class="authors">Hosseinmardi, S., <b>Sun, X.</b>, Bostanabad, R.</div>
+        <div class="meta"><a href="https://arxiv.org/abs/2608.10344" target="_blank" rel="noopener">arXiv:2608.10344</a> · Under review, Journal of Mechanical Design</div></div>
+        <div class="venue">arXiv<small>2026</small></div></div>
+
     </div>
 
-    <p class="subhead">Conference proceedings</p>
+    <p class="subhead">Peer-reviewed conference papers</p>
     <div class="pub-list reveal">
-      <div class="pub"><div class="idx">—</div>
+
+      <div class="pub"><div class="idx">C1</div>
         <div><div class="title">Localized Physics-Informed Gaussian Processes with Curriculum Training for Topology Optimization</div>
-        <div class="authors">Yousefpour, A., <b>Sun, X.</b>, et al.</div></div>
-        <div class="venue">IDETC<small>2025</small></div></div>
+        <div class="authors">Yousefpour, A., Hosseinmardi, S., <b>Sun, X.</b>, Bostanabad, R.</div>
+        <div class="meta">Proc. ASME IDETC-CIE, DETC2025-168723, Anaheim, CA · <span class="badge">Paper of Distinction</span></div></div>
+        <div class="venue">IDETC-CIE<small>2025</small></div></div>
+
+      <div class="pub"><div class="idx">C2</div>
+        <div><div class="title">Should We Simultaneously Calibrate Multiple Computer Models?</div>
+        <div class="authors">Johnson, T., Eweis-Labolle, J. T., <b>Sun, X.</b>, Bostanabad, R.</div>
+        <div class="meta">Proc. ASME IDETC-CIE, DETC2025-168804, Anaheim, CA</div></div>
+        <div class="venue">IDETC-CIE<small>2025</small></div></div>
+
+      <div class="pub"><div class="idx">C3</div>
+        <div><div class="title">Shear Enhanced Dynamic Compaction of a Granular Ceramic</div>
+        <div class="authors"><b>Sun, X.</b>, Ramesh, K. T.</div>
+        <div class="meta">21st Biennial Conference of the APS Topical Group on Shock Compression of Condensed Matter, Portland, OR</div></div>
+        <div class="venue">APS SCCM<small>2019</small></div></div>
+
+      <div class="pub"><div class="idx">C4</div>
+        <div><div class="title">Mechanical Behavior of Ultrafine-Grained Materials under Combined Static and Dynamic Loadings</div>
+        <div class="authors">Guo, Y. Z., <b>Sun, X.</b>, Li, J. G., Yu, X., Li, Y. L.</div>
+        <div class="meta">EPJ Web of Conferences (DYMAT 2015), 94:01036</div></div>
+        <div class="venue">DYMAT<small>2015</small></div></div>
+
+    </div>
+
+    <p class="subhead">Manuscript in preparation</p>
+    <div class="pub-list reveal">
+
+      <div class="pub"><div class="idx">M1</div>
+        <div><div class="title">Large-Deformation Thermoviscoelastic Constitutive Response of Open-Cell Polyurethane Foams across Loading Rates and Temperatures</div>
+        <div class="authors"><b>Sun, X.</b>, Tao, J., Shen, B., Landauer, A. K., Nguyen, T. D., Henann, D., Franck, C.</div>
+        <div class="meta">To be submitted to Journal of the Mechanics and Physics of Solids</div></div>
+        <div class="venue">to JMPS<small>in prep.</small></div></div>
+
     </div>
   </div>
 </section>
@@ -432,7 +536,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="card reveal">
       <div class="award"><div class="yr">2026</div><div class="txt">American Academy of Mechanics Travel Fellowship<small>U.S. National Congress on Theoretical and Applied Mechanics, Pasadena, CA</small></div></div>
-      <div class="award"><div class="yr">2025</div><div class="txt">Paper of Distinction<small>International Design Engineering Technical Conferences (IDETC)</small></div></div>
+      <div class="award"><div class="yr">2025</div><div class="txt">Paper of Distinction, ASME IDETC-CIE<small>For “Localized Physics-Informed Gaussian Processes with Curriculum Training for Topology Optimization”</small></div></div>
       <div class="award"><div class="yr">2020</div><div class="txt">Travel Award<small>44th International Conference &amp; Expo on Advanced Ceramics &amp; Composites</small></div></div>
       <div class="award"><div class="yr">2015–16</div><div class="txt">Graduate Fellowship<small>Johns Hopkins University</small></div></div>
     </div>
@@ -448,16 +552,18 @@ footer a{color:var(--muted)}
     </div>
     <div class="two-col">
       <div class="card reveal">
-        <div class="talk"><div class="t">Multi-Material Multi-Physics Topology Optimization with Physics-Informed GP Priors</div><div class="m">Invited seminar · USACM Student Chapter · Dec 2025</div></div>
+        <div class="talk"><div class="t">Topology Optimization: The Minecraft Way</div><div class="m">Invited · UCI AISS STEM Summer Academy (K–12 outreach) · Irvine, CA · Jul 2026</div></div>
+        <div class="talk"><div class="t">Multi-Material Multi-Physics Topology Optimization with Physics-Informed Gaussian Process Priors</div><div class="m">Invited seminar · USACM Student Chapter · Dec 2025</div></div>
         <div class="talk"><div class="t">Compliance Minimization via Physics-Informed Gaussian Processes</div><div class="m">Engineering Mechanics Institute Conf. · Anaheim, CA · Jun 2025</div></div>
-        <div class="talk"><div class="t">Temperature-Rate-Dependent Viscoelastic Foam: Characterization and Model</div><div class="m">SEM Annual Conference · Pittsburgh, PA · Jun 2022</div></div>
-        <div class="talk"><div class="t">Temperature-Rate-Dependent Viscoelastic Foam: Characterization and Model</div><div class="m">19th U.S. National Congress on TAM · Austin, TX · Jun 2022</div></div>
+        <div class="talk"><div class="t">Temperature- and Rate-Dependent Viscoelastic Foam: Characterization and Model</div><div class="m">SEM Annual Conference · Pittsburgh, PA · Jun 2022</div></div>
+        <div class="talk"><div class="t">Temperature- and Rate-Dependent Viscoelastic Foam: Characterization and Model</div><div class="m">19th U.S. National Congress on TAM · Austin, TX · Jun 2022</div></div>
       </div>
       <div class="card reveal">
         <div class="talk"><div class="t">Particle Size Effect on Dynamic Granular Flow of Boron Carbide</div><div class="m">44th ICACC · Daytona Beach, FL · Jan 2020</div></div>
-        <div class="talk"><div class="t">Shear-Enhanced Dynamic Compaction of a Granular Ceramic</div><div class="m">APS Shock Compression of Condensed Matter · Portland, OR · Jun 2019</div></div>
-        <div class="talk"><div class="t">Extreme Fast Granular Flow of Boron Carbide by Pressure-Shear Plate Impact</div><div class="m">43rd ICACC · Daytona Beach, FL · Jan 2019</div></div>
-        <div class="talk"><div class="t">High-Strain-Rate Multi-Axial Loading Behavior of Granular Boron Carbide</div><div class="m">42nd ICACC · Daytona Beach, FL · Jan 2018</div></div>
+        <div class="talk"><div class="t">Shear Enhanced Dynamic Compaction of a Granular Ceramic</div><div class="m">APS Shock Compression of Condensed Matter · Portland, OR · Jun 2019</div></div>
+        <div class="talk"><div class="t">Extreme Fast Granular Flow of Boron Carbide by Pressure–Shear Plate Impact</div><div class="m">43rd ICACC · Daytona Beach, FL · Jan 2019</div></div>
+        <div class="talk"><div class="t">High Strain Rate Multi-Axial Loading Behavior of Granular Boron Carbide</div><div class="m">SEM Annual Conference · Greenville, SC · Jun 2018</div></div>
+        <div class="talk"><div class="t">High Strain Rate Multi-Axial Loading Behavior of Granular Boron Carbide</div><div class="m">42nd ICACC · Daytona Beach, FL · Jan 2018</div></div>
       </div>
     </div>
   </div>
@@ -474,17 +580,18 @@ footer a{color:var(--muted)}
       <div class="reveal">
         <p class="subhead" style="margin-top:0">Appointments</p>
         <div class="timeline">
-          <div class="tl-item"><div class="yr">2026 — Present</div><h4>Northwestern University</h4><div class="role">Research Associate · <b>with Prof. Wei Chen</b> — Autonomous material discovery with AI</div></div>
-          <div class="tl-item"><div class="yr">2024 — 2026</div><h4>University of California, Irvine</h4><div class="role">Postdoctoral Researcher · <b>with Prof. Ramin Bostanabad</b> — Materials modeling under uncertainty; multi-material, multi-physics topology optimization</div></div>
-          <div class="tl-item"><div class="yr">2023 — 2024</div><h4>Corning Science &amp; Technology</h4><div class="role">Research Scientist, Applied Mechanics Modeling — Computational &amp; experimental analysis of glass reliability</div></div>
-          <div class="tl-item"><div class="yr">2021 — 2023</div><h4>University of Wisconsin–Madison</h4><div class="role">Research Associate · <b>with Profs. Christian Franck &amp; David Henann</b> — Characterization &amp; constitutive modeling of viscoelastic foams</div></div>
+          <div class="tl-item"><div class="yr">2026 — Present</div><h4>Northwestern University</h4><div class="role">Research Associate, Mechanical Engineering · <b>with Prof. Wei Chen</b> — AI-enabled adaptive learning for autonomous materials design</div></div>
+          <div class="tl-item"><div class="yr">2024 — 2026</div><h4>University of California, Irvine</h4><div class="role">Postdoctoral Researcher, Mechanical and Aerospace Engineering · <b>with Prof. Ramin Bostanabad</b> — Physics-informed Gaussian-process and neural-network frameworks for multi-material, multi-physics and large-scale topology optimization; Bayesian calibration of computer models under uncertainty</div></div>
+          <div class="tl-item"><div class="yr">2023 — 2024</div><h4>Corning Incorporated, Science &amp; Technology Division</h4><div class="role">Research Scientist, Applied Mechanics Modeling — Dynamic characterization and viscoelastic modeling of optically clear adhesives; drop-test simulations for cover-glass reliability</div></div>
+          <div class="tl-item"><div class="yr">2021 — 2023</div><h4>University of Wisconsin–Madison</h4><div class="role">Research Associate, Mechanical Engineering · <b>with Prof. Christian Franck and Prof. David Henann (Brown University)</b> — Temperature- and rate-controlled testing with digital image correlation and thermoviscoelastic constitutive modeling of soft foams</div></div>
         </div>
       </div>
       <div class="reveal">
         <p class="subhead" style="margin-top:0">Education</p>
         <div class="timeline">
-          <div class="tl-item"><div class="yr">2015 — 2020</div><h4>Johns Hopkins University</h4><div class="role">Ph.D., Mechanical Engineering (Mechanics of Materials) · <b>Advisor: Prof. K.T. Ramesh</b><br>Thesis: Granular Flow of an Advanced Ceramic under Extreme Multi-Axial Loading</div></div>
-          <div class="tl-item"><div class="yr">2009 — 2015</div><h4>Northwestern Polytechnical University</h4><div class="role">B.Eng., Aeronautical Engineering · M.Eng., Solid Mechanics · <b>Advisor: Prof. Yulong Li</b><br>M.S. Thesis: Fabrication &amp; Mechanical Properties of Ultrafine-Grained Titanium</div></div>
+          <div class="tl-item"><div class="yr">2015 — 2020</div><h4>Johns Hopkins University</h4><div class="role">Ph.D., Mechanical Engineering (Mechanics of Materials) · <b>Advisor: Prof. K. T. Ramesh</b><br>Dissertation: Granular Flow of an Advanced Ceramic under Extreme Multi-Axial Loading</div></div>
+          <div class="tl-item"><div class="yr">2012 — 2015</div><h4>Northwestern Polytechnical University</h4><div class="role">M.Eng., Solid Mechanics · <b>Advisor: Prof. Yulong Li</b><br>Thesis: Fabrication and Mechanical Properties of Ultrafine-Grained Titanium</div></div>
+          <div class="tl-item"><div class="yr">2009 — 2012</div><h4>Northwestern Polytechnical University</h4><div class="role">B.Eng., Aeronautical Engineering</div></div>
         </div>
       </div>
     </div>
